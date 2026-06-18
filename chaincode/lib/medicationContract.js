@@ -44,6 +44,58 @@ class MedicationContract extends Contract {
 
         return data.toString();
     }
+
+    async recordPillAccess(
+        ctx,
+        patientId,
+        timestamp,
+        temperature,
+        humidity
+    ) {
+
+        const accessId = patientId + "_ACCESS";
+
+        const access = {
+            patientId,
+            timestamp,
+            temperature,
+            humidity,
+            docType: 'pillAccess'
+        };
+
+        await ctx.stub.putState(
+            accessId,
+            Buffer.from(JSON.stringify(access))
+        );
+
+        return JSON.stringify(access);
+    }
+
+    async storeAdherence(
+        ctx,
+        patientId,
+        mealTime,
+        pillTime,
+        status
+    ) {
+
+        const adherenceId = patientId + "_ADHERENCE";
+
+        const adherence = {
+            patientId,
+            mealTime,
+            pillTime,
+            status,
+            docType: 'adherence'
+        };
+
+        await ctx.stub.putState(
+            adherenceId,
+            Buffer.from(JSON.stringify(adherence))
+        );
+
+        return JSON.stringify(adherence);
+    }
 }
 
 module.exports = MedicationContract;
